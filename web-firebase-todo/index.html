@@ -1,13 +1,68 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>web-firebase-todo</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Firebase Todo</title>
+</head>
+
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <h1>Todo</h1>
+        <p class="muted">HTML + CSS + JS + Firebase</p>
+      </div>
+      <div class="userbar">
+        <span id="userEmail" class="muted"></span>
+        <button id="signOutBtn" class="btn btn-secondary hidden">Sign out</button>
+      </div>
+    </header>
+
+    <section class="card" id="authCard">
+      <h2>Sign in / Sign up</h2>
+      <form id="authForm" class="grid">
+        <label class="field">
+          <span>Email</span>
+          <input id="email" type="email" autocomplete="email" required />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input id="password" type="password" autocomplete="current-password" minlength="6" required />
+        </label>
+        <div class="row">
+          <button id="signInBtn" class="btn" type="submit">Sign in</button>
+          <button id="signUpBtn" class="btn btn-secondary" type="button">Create account</button>
+        </div>
+        <p id="authMsg" class="msg"></p>
+      </form>
+    </section>
+
+    <section class="card hidden" id="appCard">
+      <div class="row row-space">
+        <h2>Your todos</h2>
+        <button id="summarizeBtn" class="btn btn-secondary" type="button">Summarize</button>
+      </div>
+      <form id="todoForm" class="row">
+        <input id="todoText" type="text" placeholder="Add a todo…" required maxlength="120" />
+        <button class="btn" type="submit">Add</button>
+      </form>
+      <div id="todoLoader" class="todo-loader hidden">
+        <span class="todo-loader-spinner"></span>
+        <span>Loading todos…</span>
+      </div>
+      <ul id="todoList" class="list"></ul>
+      <div class="divider"></div>
+      <h3>AI summary</h3>
+      <p class="muted small">Uses Firebase AI Logic (Gemini) in the browser.</p>
+      <div id="summaryBox" class="summary">No summary yet.</div>
+      <p id="appMsg" class="msg"></p>
+    </section>
+
+    <footer class="footer muted small">Build it yourself — step by step.</footer>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
 </html>
